@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     await initDatabase();
 
     const body = await request.json();
-    const { charactersPerPlayer, turnDuration, adminName } = body;
+    const { charactersPerPlayer, turnDuration, adminName, rounds } = body;
 
     if (!charactersPerPlayer || !turnDuration || !adminName) {
       return NextResponse.json(
@@ -20,7 +20,8 @@ export async function POST(request: NextRequest) {
     // Create game
     const { game, adminPlayerId } = await createGame(
       Number(charactersPerPlayer),
-      Number(turnDuration)
+      Number(turnDuration),
+      Number(rounds || 3)
     );
 
     // Add admin as first player

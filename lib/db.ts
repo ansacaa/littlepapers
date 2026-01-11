@@ -17,7 +17,8 @@ export async function initDatabase() {
       current_round INTEGER DEFAULT 1,
       created_at INTEGER NOT NULL,
       started_at INTEGER,
-      admin_player_id TEXT
+      admin_player_id TEXT,
+      rounds INTEGER DEFAULT 3
     )
   `);
 
@@ -78,8 +79,25 @@ export async function initDatabase() {
       game_id TEXT NOT NULL,
       team_number INTEGER NOT NULL,
       total_score INTEGER NOT NULL DEFAULT 0,
+      round INTEGER NOT NULL DEFAULT 1,
       FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
-      UNIQUE(game_id, team_number)
+      UNIQUE(game_id, team_number, round)
+    )
+  `);
+
+  // Create guesses table
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS guesses (
+      id TEXT PRIMARY KEY,
+      game_id TEXT NOT NULL,
+      character_id TEXT NOT NULL,
+      round_number INTEGER NOT NULL,
+      guessed_by_player_id TEXT,
+      guessed_by_team INTEGER,
+      guessed_at_turn INTEGER,
+      created_at INTEGER NOT NULL,
+      FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+      FOREIGN KEY (character_id) REFERENCES characters(id) ON DELETE CASCADE
     )
   `);
 

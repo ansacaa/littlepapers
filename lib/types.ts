@@ -9,6 +9,7 @@ export interface Game {
   created_at: number;
   started_at?: number;
   admin_player_id?: string;
+  rounds: number;
 }
 
 export type GameStatus =
@@ -44,6 +45,17 @@ export interface Character {
   created_at: number;
 }
 
+export interface Guess {
+  id: string;
+  game_id: string;
+  character_id: string;
+  round_number: number;
+  guessed_by_player_id?: string;
+  guessed_by_team?: number;
+  guessed_at_turn?: number;
+  created_at: number;
+}
+
 export interface TurnHistory {
   id: string;
   game_id: string;
@@ -68,6 +80,8 @@ export interface GameState {
   players: Player[];
   characters: Character[];
   currentPlayer?: Player;
-  teamScores: TeamScore[];
+  roundTeamScores: TeamScore[];
+  globalTeamScores: TeamScore[];
   turnHistory: TurnHistory[];
+  guesses: Guess[];
 }

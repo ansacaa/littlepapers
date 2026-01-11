@@ -3,17 +3,15 @@ import {
   assignTeamsAndTurns,
   getGameById,
   updateGameStatus,
-  getUnplayedCharacters,
   markCharacterGuessed,
   updateTeamScore,
   getPlayers,
   getGameState,
-  getRandomCharacter
+  getRandomCharacter,
+  startNextRound
 } from "@/lib/game-helpers";
 import { initDatabase, db } from "@/lib/db";
 import { pusherServer } from "@/lib/event-emitter";
-
-
 
 export async function POST(
   request: NextRequest,
@@ -46,13 +44,14 @@ export async function POST(
       case "guess_character": {
         const { characterId, playerId, teamNumber } = data;
         await markCharacterGuessed(
+          gameId,
           characterId,
           playerId,
           teamNumber,
           game.current_turn_index,
           game.current_round
         );
-        await updateTeamScore(gameId, teamNumber, 1);
+        await updateTeamScore(gameId, teamNumber, 1, game.current_round);
         const nextCharacter = await getRandomCharacter(gameId);
         if (!nextCharacter) {
           await updateGameStatus(gameId, "round_completed");
@@ -66,10 +65,7 @@ export async function POST(
         // Move to next turn
         const players = await getPlayers(gameId);
         const playersWithTurns = players.filter((p) => p.turn_order !== undefined);
-        console.log(playersWithTurns);
-        console.log(game.current_turn_index);
         const nextTurnIndex = (game.current_turn_index + 1) % playersWithTurns.length;
-        console.log(nextTurnIndex);
 
         await db.execute({
           sql: "UPDATE games SET current_turn_index = ?, status = ? WHERE id = ?",
@@ -84,6 +80,21 @@ export async function POST(
       case "get_random_character":
         const character = await getRandomCharacter(gameId);
         return NextResponse.json({ success: !!character, character });
+
+      case "next_round": {
+        try {
+          await initDatabase();
+          const { gameId } = await params;
+          await startNextRound(gameId);
+          return NextResponse.json({ success: true });
+        } catch (error) {
+          console.error("Error starting next round:", error);
+          return NextResponse.json(
+            { error: "Failed to start next round" },
+            { status: 500 }
+          );
+        }
+      }
 
       default:
         return NextResponse.json({ error: "Invalid action" }, { status: 400 });

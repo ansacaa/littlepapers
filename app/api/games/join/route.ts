@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getGameByJoinCode, addPlayer, updateGameStatus } from "@/lib/game-helpers";
 import { initDatabase } from "@/lib/db";
-import { GameEventEmitter, pusherServer } from "@/lib/event-emitter";
+import { pusherServer } from "@/lib/event-emitter";
 
 export async function POST(request: NextRequest) {
   try {
     await initDatabase();
-    const gameEvents = GameEventEmitter.getInstance();
 
     const body = await request.json();
     const { joinCode, displayName } = body;

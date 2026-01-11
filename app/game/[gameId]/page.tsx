@@ -116,7 +116,7 @@ export default function GamePage({
         setTimeLeft((prev) => {
           return prev - 1;
         });
-      }, 100);
+      }, 1000);
     }
 
     if (isTimerRunning && timeLeft === 0) {
@@ -162,7 +162,7 @@ export default function GamePage({
     setTimeout(() => {
       setPhase("playing");
       setIsTimerRunning(true);
-    }, 500);
+    }, 250);
 
     try {
       await fetch(`/api/games/${gameId}/actions`, {
@@ -200,7 +200,6 @@ export default function GamePage({
       setPointsThisTurn((prev) => prev + 1);
 
       const data = await response.json();
-      console.log(data);
 
       if (data.nextCharacter) {
         setCurrentCharacter(data.nextCharacter);
@@ -248,8 +247,8 @@ export default function GamePage({
     const isAdmin = gameState.players.find((p) => p.id === playerId)?.is_admin;
     const team1 = gameState.players.filter((p) => p.team_number === 1);
     const team2 = gameState.players.filter((p) => p.team_number === 2);
-    const team1Score = gameState.teamScores.find((t) => t.team_number === 1)?.total_score || 0;
-    const team2Score = gameState.teamScores.find((t) => t.team_number === 2)?.total_score || 0;
+    const team1Score = gameState.roundTeamScores.find((t) => t.team_number === 1)?.total_score || 0;
+    const team2Score = gameState.roundTeamScores.find((t) => t.team_number === 2)?.total_score || 0;
     return { isAdmin, team1, team2, team1Score, team2Score };
   }, [gameState]);
 

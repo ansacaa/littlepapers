@@ -9,6 +9,7 @@ export default function CreateGame() {
     adminName: "",
     charactersPerPlayer: "5",
     turnDuration: "60",
+    rounds: "3",
   });
   const [loading, setLoading] = useState(false);
 
@@ -24,6 +25,7 @@ export default function CreateGame() {
           adminName: formData.adminName,
           charactersPerPlayer: parseInt(formData.charactersPerPlayer),
           turnDuration: parseInt(formData.turnDuration),
+          rounds: parseInt(formData.rounds),
         }),
       });
 
@@ -102,6 +104,25 @@ export default function CreateGame() {
               <option value="60">60 segundos</option>
               <option value="90">90 segundos</option>
               <option value="120">120 segundos</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Número de Rondas
+            </label>
+            <select
+              value={formData.rounds}
+              onChange={(e) =>
+                setFormData({ ...formData, rounds: e.target.value })
+              }
+              className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 text-gray-800"
+            >
+              <option value="1">1 ronda</option>
+              <option value="2">2 rondas</option>
+              <option value="3">3 rondas</option>
+              <option value="4">4 rondas</option>
+              <option value="5">5 rondas</option>
             </select>
           </div>
 

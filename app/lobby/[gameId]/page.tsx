@@ -24,43 +24,6 @@ export default function LobbyPage({
   const [submitted, setSubmitted] = useState(false);
   const router = useRouter();
 
-
-  // useEffect(() => {
-  //   const storedPlayerId = localStorage.getItem(`player_${gameId}`);
-  //   if (storedPlayerId) {
-  //     setPlayerId(storedPlayerId);
-  //   }
-
-  //   // Connect to SSE for real-time updates
-  //   const eventSource = new EventSource(`/api/games/${gameId}/events`);
-
-  //   eventSource.onmessage = (event) => {
-  //     const data = JSON.parse(event.data);
-
-  //     console.log("event");
-  //     console.log(data);
-
-  //     if (data.event === "initial" || data.event === "player_joined") {
-  //       console.log("Will change game state");
-  //       setGameState(data.data);
-  //     } else if (data.event === "all_characters_submitted") {
-  //       setGameState((prev) => {
-  //         if (prev) {
-  //           return { ...prev, game: { ...prev.game, status: "ready_to_start" } };
-  //         }
-  //         return prev;
-  //       });
-  //     } else if (data.event === "game_started") {
-  //       // Navigate to game screen
-  //       router.push(`/game/${gameId}`);
-  //     }
-  //   };
-
-  //   return () => {
-  //     eventSource.close();
-  //   };
-  // }, [gameId, router]);
-
   useEffect(() => {
     // Get player id from localStorage
     const storedPlayerId = localStorage.getItem(`player_${gameId}`);
