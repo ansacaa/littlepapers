@@ -10,7 +10,7 @@ import {
   getRandomCharacter,
   startNextRound
 } from "@/lib/game-helpers";
-import { initDatabase, db } from "@/lib/db";
+import { db } from "@/lib/db";
 import { pusherServer } from "@/lib/event-emitter";
 
 export async function POST(
@@ -18,7 +18,6 @@ export async function POST(
   { params }: { params: Promise<{ gameId: string }> }
 ) {
   try {
-    await initDatabase();
     const { gameId } = await params;
     const body = await request.json();
     const { action, data } = body;
@@ -67,10 +66,7 @@ export async function POST(
         const playersWithTurns = players.filter((p) => p.turn_order !== undefined);
         const nextTurnIndex = (game.current_turn_index + 1) % playersWithTurns.length;
 
-        await db.execute({
-          sql: "UPDATE games SET current_turn_index = ?, status = ? WHERE id = ?",
-          args: [nextTurnIndex, "in_progress", gameId],
-        });
+        await db.query(`UPDATE games SET current_turn_index = $1, status = $2 WHERE id = $3`, [nextTurnIndex, "in_progress", gameId]);
 
         const state = await getGameState(gameId);
 
@@ -83,7 +79,6 @@ export async function POST(
 
       case "next_round": {
         try {
-          await initDatabase();
           const { gameId } = await params;
           await startNextRound(gameId);
           return NextResponse.json({ success: true });

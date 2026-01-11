@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createGame, addPlayer } from "@/lib/game-helpers";
-import { initDatabase } from "@/lib/db";
+// import { initDatabase } from "@/lib/db";
 
 export async function POST(request: NextRequest) {
   try {
-    // Initialize database if needed
-    await initDatabase();
+    // Initialize database if needed - SKIPPED FOR POSTGRES
+    // await initDatabase();
 
     const body = await request.json();
     const { charactersPerPlayer, turnDuration, adminName, rounds } = body;

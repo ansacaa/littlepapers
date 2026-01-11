@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addCharacter, getGameById, getPlayers, updateGameStatus } from "@/lib/game-helpers";
 import { initDatabase } from "@/lib/db";
-import { GameEventEmitter, pusherServer } from "@/lib/event-emitter";
+import { pusherServer } from "@/lib/event-emitter";
 
 export async function POST(
   request: NextRequest,
