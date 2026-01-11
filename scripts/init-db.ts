@@ -12,6 +12,7 @@ async function initDatabase() {
     password: process.env.POSTGRES_PASSWORD,
     port: Number(process.env.POSTGRES_PORT),
     host: process.env.POSTGRES_HOST,
+    ssl: process.env.DEBUG !== "TRUE",
   });
 
   // Create games table
